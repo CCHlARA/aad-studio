@@ -1,0 +1,1024 @@
+/* ==========================================================================
+   AAD Studio · styles.css
+   Design tokens, typography, layout, components.
+   --------------------------------------------------------------------------
+   Fonts: Inter (body) + Barlow Condensed (display) — both SIL OFL, free.
+   Selbst gehostet aus assets/fonts/ → keine Verbindung zu Google, DSGVO-konform.
+   ========================================================================== */
+
+/* --- Selbst gehostete Schriften --------------------------------------- */
+/* latin */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;
+  src:url("../fonts/inter-400.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;
+  src:url("../fonts/inter-500.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;
+  src:url("../fonts/inter-600.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;
+  src:url("../fonts/barlow-condensed-500.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;
+  src:url("../fonts/barlow-condensed-700.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+/* latin-ext (deutsche/europäische Sonderzeichen) */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;
+  src:url("../fonts/inter-ext-400.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;
+  src:url("../fonts/inter-ext-500.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;
+  src:url("../fonts/inter-ext-600.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;
+  src:url("../fonts/barlow-condensed-ext-500.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;
+  src:url("../fonts/barlow-condensed-ext-700.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* --- Design tokens ---------------------------------------------------- */
+:root {
+  /* Colors — chrome industrial palette */
+  --c-black: #0A0A0A;
+  --c-white: #FFFFFF;
+  --c-paper: #F7F7F5;
+  --c-gray-100: #EEEEEE;
+  --c-gray-300: #C4C4C4;
+  --c-gray-500: #888888;
+  --c-gray-700: #4A4A4A;
+  --c-gray-900: #1A1A1A;
+  --c-chrome-light: #E8E8E8;
+  --c-chrome-mid: #999999;
+  --c-chrome-dark: #2E2E2E;
+
+  --c-fg: var(--c-black);
+  --c-bg: var(--c-white);
+  --c-line: var(--c-gray-300);
+
+  /* Typography */
+  --ff-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --ff-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala reducida según grid de Supremo (jul 2026):
+     display −35% · cuerpo −25% (mínimo legible ~14px) */
+  --fs-display-xl: clamp(2.6rem, 7.8vw, 5.85rem);
+  --fs-display-l:  clamp(1.65rem, 4.55vw, 3.25rem);
+  --fs-display-m:  clamp(1.15rem, 2.6vw, 1.8rem);
+  --fs-heading:    clamp(1.05rem, 2vw, 1.35rem);
+  --fs-body-l:     clamp(0.875rem, 1vw, 0.9375rem);
+  --fs-body:       0.9375rem;
+  --fs-small:      0.8125rem;
+  --fs-mono:       0.6875rem;
+
+  --lh-display: 0.95;
+  --lh-heading: 1.2;
+  --lh-body:    1.6;
+
+  /* Spacing — 8px base */
+  --s-xs:  0.25rem;
+  --s-sm:  0.5rem;
+  --s-md:  1rem;
+  --s-lg:  1.5rem;
+  --s-xl:  2.5rem;
+  --s-2xl: 4rem;
+  --s-3xl: 6rem;
+  --s-4xl: 10rem;
+
+  /* Layout */
+  --container: min(92vw, 1280px);
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  /* Motion */
+  --ease-out:      cubic-bezier(0.2, 0, 0, 1);
+  --ease-inout:    cubic-bezier(0.5, 0, 0.1, 1);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --d-fast:  200ms;
+  --d-med:   500ms;
+  --d-slow:  1000ms;
+
+  /* Z layers */
+  --z-loading: 100;
+  --z-intro:    90;
+  --z-cookie:   60;
+  --z-modal:    70;
+  --z-header:   50;
+}
+
+/* --- Reset ------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100dvh; }
+img, video, svg { display: block; max-width: 100%; height: auto; }
+button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; padding: 0; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; margin: 0; }
+::selection { background: var(--c-black); color: var(--c-white); }
+
+/* --- Base ------------------------------------------------------------- */
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-fg);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Typography ------------------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  line-height: var(--lh-display);
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+h1 { font-size: var(--fs-display-l); }
+h2 { font-size: var(--fs-display-m); }
+h3 { font-size: var(--fs-heading); font-weight: 500; }
+p  { margin: 0 0 var(--s-md); max-width: 60ch; }
+p:last-child { margin-bottom: 0; }
+
+.mono {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: var(--fs-mono);
+  color: var(--c-gray-500);
+}
+
+/* --- Layout helpers --------------------------------------------------- */
+.container {
+  width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- Loading screen --------------------------------------------------- */
+.loading-screen {
+  position: fixed; inset: 0;
+  background: var(--c-paper);
+  display: grid; place-items: center;
+  z-index: var(--z-loading);
+  transition: opacity var(--d-slow), visibility var(--d-slow);
+}
+.loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-screen__text {
+  font-family: var(--ff-display);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* --- Header ----------------------------------------------------------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* logo | nav (centrado) | idioma */
+  align-items: center;
+  gap: var(--s-lg);
+  padding: var(--s-md) var(--gutter);
+  background: color-mix(in srgb, var(--c-bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-fg) 10%, transparent);
+  transform: translateY(-110%);
+  transition: transform 600ms var(--ease-out);
+}
+.site-header.is-visible { transform: translateY(0); }
+
+.logo-mark { display: inline-flex; align-items: center; line-height: 1; justify-self: start; }
+.logo-svg { width: 78px; height: auto; display: block; overflow: visible; }
+/* Grosor de la línea del monograma (según referencia logotype-AAD): el trazo
+   se engrosa añadiendo un stroke del mismo color sobre el contorno relleno. */
+.logo-svg__base { fill: #1d1d1b; }
+.logo-svg__base, .logo-svg__hl {
+  stroke: #1d1d1b;
+  stroke-width: 9;          /* subir/bajar este número = más/menos grueso */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+/* The implicit AAD = Auftritt/Analog/Digital reveal:
+   the monogram is one path, so three clip-masked copies light up
+   letter by letter as the visitor scrolls through the sections. */
+.logo-svg__hl {
+  fill: #1d1d1b;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out), filter 500ms var(--ease-out);
+}
+.logo-mark.is-auftritt .logo-svg__hl--a1,
+.logo-mark.is-analog   .logo-svg__hl--a2,
+.logo-mark.is-digital  .logo-svg__hl--d {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c-chrome-light) 85%, transparent))
+          drop-shadow(0 0 12px color-mix(in srgb, var(--c-chrome-mid) 45%, transparent));
+}
+
+/* Nav */
+.site-nav { display: flex; gap: var(--s-xl); align-items: center; }
+.site-nav a {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--s-sm) 0;
+  position: relative;
+}
+.site-nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+  background: currentColor;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 400ms var(--ease-out);
+}
+.site-nav a:hover::after, .site-nav a[aria-current="true"]::after {
+  transform: scaleX(1); transform-origin: left;
+}
+/* Rubro activo (sección visible al hacer scroll) en negritas */
+.site-nav a.is-active { font-weight: 700; }
+.site-nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
+.mobile-menu a.is-active { font-weight: 700; }
+
+/* Lang switcher */
+.lang-switcher {
+  display: inline-flex; gap: var(--s-sm); align-items: center;
+  font-family: var(--ff-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lang-switcher a { opacity: 0.35; transition: opacity var(--d-fast); }
+.lang-switcher a:hover { opacity: 1; }
+.lang-switcher a[aria-current="true"] { opacity: 1; font-weight: 700; }
+.lang-switcher .sep { opacity: 0.25; }
+.lang-switcher { justify-self: end; }
+
+/* Center cell of the header grid — holds the desktop nav OR the mobile
+   hamburger (only one visible per breakpoint), always page-centred. */
+.site-header__center { justify-self: center; display: flex; align-items: center; justify-content: center; }
+
+/* Hamburger toggle — hidden on desktop, shown centred on mobile */
+.nav-toggle {
+  display: none;
+  flex-direction: column; justify-content: center; gap: 6px;
+  width: 34px; height: 34px; padding: 5px;
+  color: var(--c-fg);
+}
+.nav-toggle span {
+  display: block; width: 24px; height: 2px; background: currentColor;
+  border-radius: 2px;
+  transition: transform 300ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile dropdown menu */
+.mobile-menu {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: calc(var(--z-header) - 1);
+  display: flex; flex-direction: column; align-items: center; gap: var(--s-lg);
+  padding: 5rem var(--gutter) var(--s-2xl);
+  background: color-mix(in srgb, var(--c-bg) 96%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-fg) 10%, transparent);
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu a {
+  font-family: var(--ff-display); font-weight: 500;
+  font-size: 1.25rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+@media (min-width: 768px) { .mobile-menu { display: none !important; } }
+
+/* --- Hero / Intro placeholder ----------------------------------------- */
+.hero {
+  position: relative;
+  height: 100dvh;
+  display: grid; place-items: center;
+  background: var(--c-paper);
+  color: var(--c-fg);
+  transition: background var(--d-slow) var(--ease-inout),
+              color    var(--d-slow) var(--ease-inout);
+  overflow: hidden;
+}
+.hero[data-act="2"] { background: var(--c-gray-300); }
+.hero[data-act="3"], .hero[data-act="4"] {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.intro-stage {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  pointer-events: none;
+}
+/* Placeholder logo — will be replaced with the real SVG construction animation */
+.intro-logo-placeholder {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: var(--fs-display-xl);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  background: linear-gradient(180deg,
+    var(--c-chrome-light) 0%,
+    var(--c-chrome-mid) 50%,
+    var(--c-chrome-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 1.4s var(--ease-expo-out), transform 1.4s var(--ease-expo-out);
+}
+.hero[data-act="2"] .intro-logo-placeholder,
+.hero[data-act="3"] .intro-logo-placeholder,
+.hero[data-act="4"] .intro-logo-placeholder {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stage lights for act 4 */
+.hero[data-act="4"]::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, color-mix(in srgb, var(--c-white) 18%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 50%, color-mix(in srgb, var(--c-white) 12%, transparent) 0%, transparent 50%);
+  pointer-events: none;
+  animation: stageGlow 4s var(--ease-inout) forwards;
+}
+@keyframes stageGlow { from { opacity: 0; } to { opacity: 1; } }
+
+/* Skip intro button */
+.skip-intro {
+  position: absolute;
+  top: 50%; right: var(--gutter);
+  transform: translateY(-50%);
+  font-family: var(--ff-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: var(--s-md) var(--s-lg);
+  border: 1px solid currentColor;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out),
+              transform 300ms var(--ease-out),
+              background 300ms var(--ease-out),
+              color    300ms var(--ease-out);
+  z-index: 2;
+}
+.skip-intro.is-visible { opacity: 0.7; }
+.skip-intro:hover { opacity: 1; background: currentColor; color: var(--c-bg); }
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute; bottom: var(--s-2xl); left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--ff-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  z-index: 2;
+}
+.scroll-cue.is-visible { opacity: 0.6; animation: nudge 2s ease-in-out infinite; }
+.scroll-cue:hover { opacity: 1; }
+@keyframes nudge {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(6px); }
+}
+
+/* Tagline — appears after the intro */
+.tagline {
+  position: relative; z-index: 2;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: var(--fs-display-m);
+  text-align: center;
+  max-width: 16ch;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.2s var(--ease-out), transform 1.2s var(--ease-out);
+}
+.tagline.is-visible { opacity: 1; transform: translateY(0); }
+
+/* --- Content sections ------------------------------------------------- */
+.section-block {
+  padding-block: var(--s-4xl);
+  position: relative;
+}
+.section-block .container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-2xl);
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .section-block .container {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--s-4xl);
+    align-items: center;
+  }
+}
+.section-block__visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background:
+    linear-gradient(135deg, var(--c-gray-100), var(--c-gray-300));
+  border-radius: 2px;
+  overflow: hidden;
+}
+.section-block__visual::after {
+  /* Placeholder label until videos are produced */
+  content: attr(data-placeholder);
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--ff-display);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  text-align: center;
+  padding: var(--s-lg);
+}
+/* Section visual with a real photo (e.g. the Bühne in Auftritt —
+   will later become an animated image or looping video) */
+.section-block__visual--photo::after { content: none; }
+.section-block__visual--photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.section-block__label {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  margin: 0 0 var(--s-md);
+}
+.section-block__title {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: var(--fs-display-l);
+  line-height: var(--lh-display);
+  letter-spacing: 0.005em;
+  margin: 0 0 var(--s-xl);
+}
+.section-block__body {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body);
+  max-width: 52ch;
+}
+.section-block__body p + p { margin-top: var(--s-md); }
+.section-block__cta {
+  font-style: italic;
+  color: var(--c-gray-700);
+  margin-top: var(--s-xl);
+  font-size: var(--fs-body-l);
+}
+
+/* --- Slogan motif between sections ----------------------------------- */
+.slogan-motif {
+  padding-block: var(--s-3xl);
+  background: var(--c-black);
+  color: var(--c-white);
+  text-align: center;
+  overflow: hidden;
+}
+.slogan-motif__text {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 8.5vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 0;
+  max-width: none;
+}
+.slogan-motif__text .aad-mark {
+  display: inline-block;
+  position: relative;
+  transition: color var(--d-med) var(--ease-out),
+              text-shadow var(--d-med) var(--ease-out);
+}
+.slogan-motif:hover .aad-mark {
+  color: var(--c-chrome-light);
+  text-shadow: 0 0 0.4em color-mix(in srgb, var(--c-chrome-light) 50%, transparent);
+}
+
+/* --- Footer ----------------------------------------------------------- */
+.site-footer {
+  background: var(--c-gray-900);
+  color: var(--c-gray-300);
+  padding-block: var(--s-2xl) var(--s-xl);
+  font-size: 0.75rem;
+}
+/* Las tres columnas viven DENTRO de la zona de acción del grid
+   (tercio central) — no exceden ese ancho, todo centrado (ref. mockup) */
+.site-footer .container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-lg) var(--s-xl);
+  width: min(92vw, 37rem);
+  padding-inline: 0;
+}
+@media (min-width: 640px) {
+  .site-footer .container {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+.site-footer h4 {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  margin: 0 0 var(--s-md);
+}
+.site-footer a { transition: color var(--d-fast); }
+.site-footer a:hover { color: var(--c-white); }
+
+.site-footer__slogan {
+  margin-top: var(--s-3xl);
+  padding-top: var(--s-xl);
+  border-top: 1px solid var(--c-gray-700);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: var(--s-md); flex-wrap: wrap;
+}
+.site-footer__slogan-text {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: 0.02em;
+  color: var(--c-white);
+  line-height: 1;
+}
+.site-footer__amandi {
+  font-family: var(--ff-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+  text-align: right;
+}
+.site-footer__amandi strong { color: var(--c-gray-300); }
+
+/* --- Cookie banner --------------------------------------------------- */
+.cookie-banner {
+  position: fixed;
+  bottom: var(--s-md); left: var(--s-md); right: var(--s-md);
+  max-width: 480px;
+  background: var(--c-gray-900);
+  color: var(--c-white);
+  padding: var(--s-lg);
+  border-radius: 2px;
+  z-index: var(--z-cookie);
+  font-size: var(--fs-small);
+  transform: translateY(200%);
+  transition: transform 600ms var(--ease-out);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--c-black) 30%, transparent);
+}
+.cookie-banner.is-visible { transform: translateY(0); }
+.cookie-banner p { margin: 0; max-width: none; }
+.cookie-banner__actions { margin-top: var(--s-md); }
+.cookie-banner button {
+  padding: var(--s-sm) var(--s-lg);
+  border: 1px solid var(--c-white);
+  font-family: var(--ff-display);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 200ms, color 200ms;
+}
+.cookie-banner button:hover { background: var(--c-white); color: var(--c-gray-900); }
+
+/* --- Accessibility: reduced motion ----------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* --- Mobile tweaks ---------------------------------------------------- */
+@media (max-width: 767px) {
+  .site-nav { display: none; }
+  .nav-toggle { display: flex; }   /* hamburguesa centrada en móvil */
+  /* En móvil el texto es más largo → más zona gris sólida arriba */
+  .section-hero__scrim {
+    background: linear-gradient(180deg,
+      #ececec 0%, #ececec 36%,
+      rgba(236,236,236,0.82) 54%,
+      rgba(236,236,236,0) 76%);
+  }
+  .skip-intro {
+    top: auto; bottom: calc(var(--s-md) + env(safe-area-inset-bottom, 0px));
+    right: var(--s-md);
+    transform: none;
+  }
+  .scroll-cue { bottom: var(--s-xl); font-size: 0.6rem; }
+  .tagline { max-width: 12ch; }
+  .section-block { padding-block: var(--s-2xl); }
+}
+
+/* ==========================================================================
+   INTRO — line-drawing animation (DESIGN → LINIE → línea viajera → AAD logo)
+   Drives the hero. Overrides the old placeholder styles above.
+   ========================================================================== */
+
+/* Keep the tagline text for SEO / screen readers, but hide it visually
+   (the animated SVG carries the visual). */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* Hero = mockup frame 1 (light industrial gray). We drive the dark
+   transition ourselves via .is-dim / .is-dark, so neutralise data-act. */
+.hero,
+.hero[data-act] {
+  background: linear-gradient(180deg, #e9e9e9 0%, #cccccc 55%, #aeaeae 100%);
+  color: var(--c-black);
+}
+.hero .scroll-cue { display: none; }   /* scene 2 has its own triangle */
+
+/* Dark overlay = mockup frame 2 (spotlight on near-black).
+   .is-dim: partial darkening while LINIE draws.
+   .is-dark: full dark when the line departs toward the logo. */
+.intro-dark {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(62% 60% at 50% 40%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.05) 32%, transparent 64%),
+    linear-gradient(180deg, #1b1b1b 0%, #111 45%, #0a0a0a 100%);
+  opacity: 0;
+  transition: opacity 2800ms var(--ease-inout);
+  pointer-events: none;
+}
+.hero.is-dim .intro-dark { opacity: 0.55; }
+.hero.is-dark .intro-dark { opacity: 1; transition-duration: 1500ms; }
+
+/* Final state — VARIANTE 1 (active): stage light points over the dark
+   gradient. Top-centre spotlight + soft side lights + subtle centre glow. */
+.hero-lights {
+  position: absolute; inset: 0; z-index: 0; opacity: 0;
+  background:
+    radial-gradient(42% 36% at 50% -6%, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.08) 46%, transparent 74%),
+    radial-gradient(22% 15% at 30% 3%, rgba(255,255,255,0.10) 0%, transparent 70%),
+    radial-gradient(22% 15% at 70% 3%, rgba(255,255,255,0.10) 0%, transparent 70%),
+    radial-gradient(50% 32% at 50% 46%, rgba(255,255,255,0.09) 0%, transparent 72%);
+  transition: opacity 2400ms var(--ease-inout);
+  pointer-events: none;
+}
+.hero.is-done .hero-lights { opacity: 1; }
+
+/* Final state — VARIANTE 2 (kept for later, see AAD-intro-variante-2.html):
+   the Bühne photo/loop-video fades in instead of the light points.
+   To switch: swap .hero-lights for the img/video elements in the markup. */
+.hero-buehne, .hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0; opacity: 0;
+  transition: opacity 2400ms var(--ease-inout);
+}
+.hero.is-done .hero-buehne, .hero.is-done .hero-video { opacity: 1; }
+.hero-base-fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; z-index: 2;
+  /* Nunca llega al blanco puro: termina en #ececec, el mismo tono con el
+     que arranca la sección siguiente → transición continua, sin costura */
+  background: linear-gradient(180deg,
+    rgba(233,233,233,0) 0%, rgba(214,214,214,0.55) 45%,
+    rgba(230,230,230,0.9) 78%, #ececec 100%);
+  opacity: 0;
+  transition: opacity 2400ms var(--ease-inout);
+  pointer-events: none;
+}
+.hero.is-done .hero-base-fade { opacity: 1; }
+
+/* Scenes — both centred, stacked */
+.intro-scene {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+/* Intro reducida ~25% (petición Caro, se veía muy grande en laptop) */
+.intro-scene--1 { width: min(55vw, 480px); z-index: 1; }
+.intro-scene--2 { width: min(57vw, 495px); z-index: 3; opacity: 0; }
+
+/* Letters start invisible: the line draws them one by one (JS flips
+   visibility the moment each letter's stroke begins). */
+.intro-scene .ln {
+  fill: none;
+  stroke: #1d1d1b;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.grp-design .ln, .grp-linie .ln { stroke-width: 1.9px; }
+.grp-beginnt .ln { stroke-width: 0.9px; }
+.grp-logo .ln    { stroke-width: 1.9px; }
+.grp-scroll .ln  { stroke-width: 0.9px; }
+
+/* Colour scheme: DESIGN + BEGINNT start dark and turn white with the
+   penumbra (ref. PDF Mobil+Screen); LINIE + logo white. */
+.grp-design .ln, .grp-beginnt .ln {
+  stroke: #1d1d1b;
+  transition: stroke 1400ms var(--ease-inout);
+}
+.hero.is-dim .grp-design .ln, .hero.is-dim .grp-beginnt .ln { stroke: #ffffff; }
+.grp-linie .ln  { stroke: #ffffff; }
+.grp-logo .ln   { stroke: #ffffff; }
+.grp-scroll .ln { stroke: #d2d2d2; }
+/* "AAD-EAS" in bold: heavier stroke, pure white (ref. PDF Mobil+Screen) */
+.grp-scroll .ln--bold { stroke-width: 1.7px; stroke: #ffffff; }
+
+/* Filled triangle under "Scroll down" (ref. PDF Mobil+Screen) */
+.grp-arrow .tri { fill: #e6e6e6; stroke: none; opacity: 0; }
+
+/* The intro triangle is a link to the first section. Its SVG lives inside
+   .intro-stage (pointer-events:none), so re-enable it only once done. */
+.cue-hit { pointer-events: none; cursor: pointer; }
+.hero.is-done .cue-hit { pointer-events: auto; }
+
+/* The travelling line. Geometry (top/left/width/height) set by JS:
+   --out: from the E's arm tip to the right edge of the screen.
+   --in:  from the left edge to the start of the A; then it gathers
+          itself up while the logo draws. Height = letter stroke width. */
+.intro-line {
+  position: absolute; height: 2px; border-radius: 1px;
+  background: #ffffff;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Final resting state — the triangle keeps a gentle bounce inviting scroll */
+@keyframes arrowNudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+.grp-arrow.is-bouncing {
+  animation: arrowNudge 1.6s var(--ease-inout) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.hero.is-dim .skip-intro, .hero.is-dark .skip-intro { color: #eaeaea; }
+
+/* ==========================================================================
+   SECTIONS — full-bleed stages (mockup layout, Juli 2026)
+   Photo now · 5s loop video later (Opus): replace the <img> inside
+   .section-hero__bg with the commented <video> — same pattern as the hero.
+   ========================================================================== */
+.section-hero {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-start;
+  padding-block: clamp(6rem, 14vh, 9rem) var(--s-3xl);
+  overflow: hidden;
+  color: var(--c-black);
+}
+.section-hero__bg { position: absolute; inset: 0; }
+.section-hero__bg img, .section-hero__bg video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+/* Light-gray degrade at the top so the copy stays readable over the
+   visual — starts at #ececec (same tone the hero fades into), never
+   pure white, per Supremo's color-transition reference. */
+/* El fondo gris "crece hacia arriba" sobre la foto: zona sólida arriba
+   (donde va el texto) que se difumina hacia la foto, para que el texto
+   nunca quede sobre los elementos importantes (ref. fondos_degrade). */
+.section-hero__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    #ececec 0%, #ececec 28%,
+    rgba(236,236,236,0.86) 44%,
+    rgba(236,236,236,0.45) 58%,
+    rgba(236,236,236,0) 74%);
+  pointer-events: none;
+}
+/* Mantén los elementos clave de la foto en la mitad inferior */
+.section-hero__bg img, .section-hero__bg video { object-position: center bottom; }
+.section-hero__content { position: relative; z-index: 1; width: 100%; }
+/* Columna de contenido reducida ~25% (petición Caro) */
+.section-hero__inner { max-width: 25.5rem; margin-inline: auto; }
+.section-hero__title {
+  font-family: var(--ff-display); font-weight: 700;
+  font-size: var(--fs-display-l); line-height: var(--lh-display);
+  letter-spacing: 0.005em;
+  margin: 0 0 var(--s-xl);
+}
+.section-hero__body { font-size: var(--fs-body-l); line-height: var(--lh-body); max-width: 39ch; }
+.section-hero__body p + p { margin-top: var(--s-md); }
+.section-hero__cta { font-weight: 600; margin-top: var(--s-xl); font-size: var(--fs-body-l); }
+
+/* --- Black stripe between sections: the intro's own "SCROLL DOWN …"
+   vector + bouncing triangle ------------------------------------------- */
+.scroll-stripe {
+  background: var(--c-black);
+  display: grid; place-items: center;
+  padding-block: var(--s-xl) var(--s-lg);
+}
+/* La frase completa es un enlace a la siguiente sección */
+.scroll-stripe__link {
+  display: block; line-height: 0; cursor: pointer;
+  width: min(80vw, 408px);           /* mismo ancho que la caja de texto (−25%) */
+  transition: opacity var(--d-fast) var(--ease-out);
+}
+.scroll-stripe__link:hover { opacity: 0.82; }
+.scroll-stripe__svg {
+  width: 100%; height: auto;         /* llena el ancho del enlace */
+  display: block; overflow: visible;
+}
+.scroll-stripe .ln {
+  fill: none;
+  stroke-linecap: round; stroke-linejoin: round;
+  visibility: visible;
+}
+.scroll-stripe .tri { opacity: 1; }
+.scroll-stripe .grp-arrow {
+  animation: arrowNudge 1.6s var(--ease-inout) infinite;
+  transform-box: fill-box; transform-origin: 50% 50%;
+}
+
+/* ==========================================================================
+   01 · AUFTRITT — die Bühne: Video + Konstruktionsraster + Logo
+   --------------------------------------------------------------------------
+   Drei Ebenen, exakt übereinander:
+     1. <video>  Ambiente (Scheinwerfer, Nebel, Bodenspiegelung) — KI-Loop
+     2. .ag-grid Konstruktionsraster (SVG, gestochen scharf)
+     3. .ag-logo AAD DESIGN STUDIO (SVG, dieselben Pfade wie im Intro)
+   Alle drei teilen sich denselben 16:9-Rahmen (.auftritt-stage), damit sie
+   bei jeder Fenstergröße deckungsgleich bleiben.
+
+   >> FEINJUSTIERUNG: nur die drei Variablen in .auftritt-stage ändern. <<
+   ========================================================================== */
+.section-hero--auftritt .section-hero__bg {
+  background: #000;
+  container-type: size;          /* Bezugsrahmen für die cq-Einheiten unten */
+}
+.auftritt-stage {
+  --art-h: 54%;      /* Höhe der Zeichenfläche, in % der Bühnenhöhe   */
+  --art-x: 49.05%;   /* Mittelpunkt des Rasters, waagrecht            */
+  --art-y: 70.9%;    /* Mittelpunkt des Rasters, senkrecht            */
+  --al-w: 5;         /* Strichstärke Raster (SVG-Einheiten, skaliert mit) */
+  --al-w-logo: 3.6;  /* Strichstärke Logo — die Gruppe ist 2,92× skaliert */
+
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 100%; height: 100%;                     /* Fallback (alte Browser) */
+  width:  max(100cqw, calc(100cqh * 16 / 9));    /* 16:9-Rahmen im »cover«  */
+  height: max(100cqh, calc(100cqw * 9 / 16));
+}
+.auftritt-stage video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.auftritt-art {
+  position: absolute;
+  left: var(--art-x); top: var(--art-y);
+  height: var(--art-h); width: auto;
+  max-width: none;                 /* hebt den globalen img/svg-Reset auf */
+  aspect-ratio: 3518 / 2567;       /* Seitenverhältnis der Zeichenfläche  */
+  transform: translate(-50%, -50%);
+  overflow: visible;               /* Hilfslinien dürfen hinauslaufen     */
+  pointer-events: none;
+}
+/* Linienbild.
+   Die Strichstärke steht bewusst in SVG-Einheiten und skaliert mit — so wie
+   in Andreas' Originaldatei. NICHT auf vector-effect:non-scaling-stroke
+   umstellen: Chrome und Firefox rechnen dann auch stroke-dasharray in
+   Bildschirmpixeln, und die Zeichenanimation wird zur Punktlinie. */
+.auftritt-art .al {
+  fill: none;
+  stroke: #e6ecf0;
+  stroke-width: var(--al-w, 5);
+  stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0.5;
+}
+.auftritt-art .al--sq,
+.auftritt-art .al--rect,
+.auftritt-art .al--circ { opacity: 0.42; }
+.auftritt-art .al--logo {
+  stroke: #ffffff;
+  stroke-width: var(--al-w-logo, 3.6);
+  opacity: 0.96;
+}
+.auftritt-art .ag-logo {
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.30));
+}
+
+/* Zeichenanimation: pathLength="1" normiert jede Linie, deshalb genügt
+   ein einziges Keyframe für Geraden, Kreise und Buchstaben.
+   Ohne JavaScript bleibt alles sichtbar (Grundzustand = fertig gezeichnet). */
+.auftritt-art.is-armed .al { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.auftritt-art.is-armed.is-in .al {
+  animation: agDraw var(--dur, 1s) var(--ease-out) var(--d, 0s) forwards;
+}
+@keyframes agDraw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .auftritt-art.is-armed .al { stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@media (max-width: 767px) {
+  .auftritt-stage { --art-h: 46%; --art-y: 72%; --al-w: 6; --al-w-logo: 4.2; }
+}
+
+/* ==========================================================================
+   RECHTSSEITEN — Impressum · Datenschutz · AGB
+   Ruhige Lesetypografie auf hellem Grund, gleiche Kopf-/Fußzeile wie die
+   Startseite. Fehlende Angaben sind mit .legal__todo markiert.
+   ========================================================================== */
+.page-legal { background: var(--c-paper); }
+.page-legal .site-header { transform: translateY(0); }
+.legal {
+  padding-block: clamp(6rem, 14vh, 9rem) var(--s-3xl);
+  color: var(--c-gray-900);
+}
+.legal .container { width: min(92vw, 44rem); }
+.legal__eyebrow {
+  font-family: var(--ff-display); font-weight: 500;
+  font-size: var(--fs-mono); letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--c-gray-500); margin: 0 0 var(--s-sm);
+}
+.legal__title {
+  font-family: var(--ff-display); font-weight: 700;
+  font-size: var(--fs-display-l); line-height: var(--lh-display);
+  margin: 0 0 var(--s-2xl);
+}
+.legal h2 {
+  font-family: var(--ff-display); font-weight: 700;
+  font-size: var(--fs-heading); letter-spacing: 0.04em;
+  margin: var(--s-xl) 0 var(--s-sm);
+}
+.legal p { font-size: var(--fs-body-l); max-width: none; margin: 0 0 var(--s-md); }
+.legal a { text-decoration: underline; text-underline-offset: 3px; }
+.legal a:hover { color: var(--c-gray-500); }
+.legal__list { margin: 0 0 var(--s-md); display: grid; gap: 0.3rem; }
+.legal__list li { position: relative; padding-left: 1.1rem; font-size: var(--fs-body-l); }
+.legal__list li::before {
+  content: '—'; position: absolute; left: 0; color: var(--c-gray-500);
+}
+.legal__todo {
+  display: inline-block;
+  background: color-mix(in srgb, #d8a200 22%, transparent);
+  border-bottom: 1px dashed #b98a00;
+  padding: 0 0.3em; border-radius: 2px;
+  font-size: 0.95em; color: var(--c-gray-900);
+}
+.legal__back { margin-top: var(--s-2xl); }
+.legal__back a {
+  font-family: var(--ff-display); font-size: var(--fs-mono);
+  letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  border-bottom: 1px solid currentColor; padding-bottom: 2px;
+}
+
+/* --- Footer (mockup layout): black, icon list, COMING SOON + AMANDI --- */
+.site-footer { background: var(--c-black); }
+.site-footer h4 { margin-bottom: var(--s-sm); }
+.site-footer__list { display: grid; gap: 0.35rem; }
+.site-footer__list li { display: flex; align-items: center; gap: 0.5rem; }
+.site-footer__list a { overflow-wrap: anywhere; }
+.ft-ico {
+  width: 13px; height: 13px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0.75;
+}
+.site-footer .site-footer__coming {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--s-lg); text-align: center;
+  margin-top: var(--s-xl); padding-top: var(--s-md);
+}
+.site-footer__coming-text {
+  font-family: var(--ff-display); font-weight: 500;
+  font-size: 0.75rem; letter-spacing: 1.1em; text-indent: 1.1em;
+  text-transform: uppercase;
+  color: var(--c-gray-300);
+}
+.site-footer__amandi-logo { width: 128px; height: auto; display: block; }
+
+/* Link im Cookie-Hinweis */
+.cookie-banner a { text-decoration: underline; text-underline-offset: 2px; }
+.cookie-banner a:hover { color: var(--c-gray-300); }

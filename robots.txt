@@ -1,0 +1,7 @@
+# VISTA PREVIA — no indexar.
+# Al publicar en aadstudio.de, sustituir por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://www.aadstudio.de/sitemap.xml
+User-agent: *
+Disallow: /

@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Archivos de trabajo / diagnóstico (no forman parte del sitio publicado)
+_check.html
+AAD-intro-preview.html
+AAD-intro-variante-2.html
+AAD-menu-preview.html
+assets/videos/analog-city.mp4
+
+# Dependencias, por si algún día hacen falta
+node_modules/
